@@ -1,9 +1,7 @@
-import joblib
-import gradio as gr
+import gradio as gr, joblib, os
 
-vectorizer = joblib.load('vectorizer.pkl')
-model = joblib.load('model.pkl')
-
+model = joblib.load("model.pkl")
+vectorizer = joblib.load("vectorizer.pkl")
 
 def predict(headline):
   X_emb = vectorizer.transform([headline])
@@ -11,4 +9,4 @@ def predict(headline):
   return pred[0]
 
 iface = gr.Interface(fn=predict, inputs="text", outputs="text")
-iface.launch(server_name = "0.0.0.0")
+iface.launch(server_name="0.0.0.0")
