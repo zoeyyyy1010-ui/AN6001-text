@@ -5,7 +5,7 @@ vectorizer = joblib.load('vectorizer.pkl')
 model = joblib.load('model.pkl')
 
 
-def predict(q):
+def predict(headline):
   X_emb = vectorizer.transform([headline])
   pred = model.predict(X_emb)
   return pred[0]
